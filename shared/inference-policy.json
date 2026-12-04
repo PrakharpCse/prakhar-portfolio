@@ -1,0 +1,21 @@
+{
+  "minConfidenceSource": "model_metadata.uncertainty_threshold",
+  "maxEntropy": 0.45,
+  "minLogit": 6,
+  "minFoliage": 0.05,
+  "minTexture": 0.035,
+  "blankTexture": 0.0001,
+  "maxNoiseRatio": 1.32,
+  "maxPixels": 16000000,
+  "maxSide": 8192,
+  "maxAspect": 32,
+  "messages": {
+    "low_confidence": "The top class probability is below the model’s confidence threshold.",
+    "high_entropy": "The model distributes probability across several classes.",
+    "low_max_logit": "The highest raw class score is below 6.",
+    "insufficient_foliage": "Few pixels in the center crop have leaf-like color.",
+    "insufficient_spatial_texture": "The center crop has too little spatial variation.",
+    "unsupported_or_invalid_image": "The image is unsuitable for leaf classification.",
+    "noise_like_texture": "Neighboring pixel intensities vary like unstructured noise."
+  }
+}

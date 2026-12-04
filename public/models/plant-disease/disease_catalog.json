@@ -1,0 +1,780 @@
+{
+  "model": {
+    "name": "neghani/plantvillage-mobilenetv2",
+    "baseModel": "google/mobilenet_v2_1.0_224",
+    "license": "Apache-2.0",
+    "dataset": "PlantVillage (color) + Cropped-PlantDoc calibration",
+    "numClasses": 38,
+    "inputSize": 224,
+    "resizeShortestEdge": 256,
+    "normalization": {
+      "mean": [0.5, 0.5, 0.5],
+      "std": [0.5, 0.5, 0.5],
+      "rescaleFactor": 0.00392156862745098
+    },
+    "temperature": 0.8845188130635788,
+    "uncertaintyThreshold": 0.5
+  },
+  "classes": {
+    "Apple___Apple_scab": {
+      "id": 0,
+      "crop": "Apple",
+      "displayName": "Apple Scab",
+      "scientificName": "Venturia inaequalis",
+      "type": "fungal",
+      "severity": "Moderate",
+      "color": "#f97316",
+      "diagnosis": "Fungal infection producing olive-green to dark brown velvety spots on leaves and fruit, eventually leading to premature defoliation.",
+      "symptoms": [
+        "Olive-green to dark smoky circular leaf lesions",
+        "Puckering or twisting of young infected foliage",
+        "Corky scabby lesions on developing fruit"
+      ],
+      "treatment": {
+        "organic": "Apply wettable sulfur or liquid copper soap early in spring bud-break before rainy periods.",
+        "chemical": "Captan or myclobutanil protectant fungicide applications during spring spore release.",
+        "cultural": "Rake and compost/destroy fallen overwintered leaves; prune canopy for faster airflow drying."
+      }
+    },
+    "Apple___Black_rot": {
+      "id": 1,
+      "crop": "Apple",
+      "displayName": "Apple Black Rot",
+      "scientificName": "Botryosphaeria obtusa",
+      "type": "fungal",
+      "severity": "High",
+      "color": "#ef4444",
+      "diagnosis": "Canker and frogeye leaf spot disease caused by an ascomycete fungus that attacks foliage, fruit, and woody bark.",
+      "symptoms": [
+        "Circular purple-flecked spots enlarging into tan frogeye lesions",
+        "Dark sunken bark cankers on limbs",
+        "Mummified shriveled fruit lingering on branches"
+      ],
+      "treatment": {
+        "organic": "Prune dead wood/mummified fruit and apply copper hydroxide dormant sprays.",
+        "chemical": "Thiophanate-methyl or captan sprays timed from pink-bud through petal fall.",
+        "cultural": "Excise dead cankers 15 cm below visible margins and remove all mummified apples."
+      }
+    },
+    "Apple___Cedar_apple_rust": {
+      "id": 2,
+      "crop": "Apple",
+      "displayName": "Cedar Apple Rust",
+      "scientificName": "Gymnosporangium juniperi-virginianae",
+      "type": "fungal",
+      "severity": "Moderate",
+      "color": "#eab308",
+      "diagnosis": "Heteroecious rust fungus alternating between Eastern red cedar and apple hosts, forming bright orange-yellow pustules.",
+      "symptoms": [
+        "Bright yellow-orange spots on upper leaf surfaces",
+        "Tiny black pycnia visible at lesion centers",
+        "Tube-like aecia protruding on leaf undersides later in season"
+      ],
+      "treatment": {
+        "organic": "Sulfur or Bacillus-based preventive sprays applied before spring telial horn gelatinization.",
+        "chemical": "Myclobutanil or triadimefon at pink-bud through second cover spray.",
+        "cultural": "Plant rust-resistant apple cultivars; remove nearby ornamental junipers where practical."
+      }
+    },
+    "Apple___healthy": {
+      "id": 3,
+      "crop": "Apple",
+      "displayName": "Healthy Apple Foliage",
+      "scientificName": "Malus domestica",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy apple leaf with uniform green chlorophyll distribution and intact vascular cuticle without visible pathogen lesions.",
+      "symptoms": [
+        "Uniform green leaf blade free of necrotic rings or pustules",
+        "Intact serrated leaf margins",
+        "Normal leaf expansion and venation"
+      ],
+      "treatment": {
+        "organic": "Maintain balanced compost mulch and seasonal dormant horticultural oil hygiene.",
+        "chemical": "No fungicide intervention required.",
+        "cultural": "Maintain open-center canopy pruning and regular orchard sanitation."
+      }
+    },
+    "Blueberry___healthy": {
+      "id": 4,
+      "crop": "Blueberry",
+      "displayName": "Healthy Blueberry Foliage",
+      "scientificName": "Vaccinium corymbosum",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy blueberry foliage showing uniform coloration without mummy berry, rust, or scorch symptoms.",
+      "symptoms": [
+        "Smooth glossy green elliptical leaves",
+        "Clean leaf margins free of scorch or spotting",
+        "Healthy stem and foliar vigor"
+      ],
+      "treatment": {
+        "organic": "Maintain acidic pine-bark mulch (pH 4.5-5.2) to support root health.",
+        "chemical": "No chemical treatment required.",
+        "cultural": "Irrigate evenly at the root zone and prune old canes annually."
+      }
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "id": 5,
+      "crop": "Cherry",
+      "displayName": "Cherry Powdery Mildew",
+      "scientificName": "Podosphaera clandestina",
+      "type": "fungal",
+      "severity": "Moderate",
+      "color": "#eab308",
+      "diagnosis": "Obligate biotrophic fungus coating young cherry leaves and shoots in white powdery mycelia and conidia.",
+      "symptoms": [
+        "White talcum-like fungal patches on leaf surfaces",
+        "Upward curling and cupping of young terminal leaves",
+        "Stunted shoot growth during warm dry days and humid nights"
+      ],
+      "treatment": {
+        "organic": "Potassium bicarbonate, horticultural neem oil, or wettable sulfur sprays.",
+        "chemical": "Triflumizole or sulfur-based fungicides alternated with strobilurins.",
+        "cultural": "Prune water sprouts and thin canopies to improve air movement and lower humidity."
+      }
+    },
+    "Cherry_(including_sour)___healthy": {
+      "id": 6,
+      "crop": "Cherry",
+      "displayName": "Healthy Cherry Foliage",
+      "scientificName": "Prunus cerasus",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy cherry foliage showing normal turgor and deep green pigment without mildew or shot-hole lesions.",
+      "symptoms": [
+        "Clean green serrated lamina",
+        "Absence of white mycelial dusting or shot-holes",
+        "Normal midrib and lateral venation"
+      ],
+      "treatment": {
+        "organic": "Continue preventive sanitation and organic mulching.",
+        "chemical": "No treatment required.",
+        "cultural": "Maintain drip irrigation and annual dormant pruning."
+      }
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "id": 7,
+      "crop": "Corn (Maize)",
+      "displayName": "Corn Gray Leaf Spot",
+      "scientificName": "Cercospora zeae-maydis",
+      "type": "fungal",
+      "severity": "High",
+      "color": "#f97316",
+      "diagnosis": "Fungal foliar disease creating characteristic rectangular tan-to-gray lesions bounded sharply by parallel leaf veins.",
+      "symptoms": [
+        "Narrow rectangular tan-gray lesions restricted between leaf veins",
+        "Yellow chlorotic borders on early-stage spots",
+        "Coalescing leaf blight starting from lower leaves"
+      ],
+      "treatment": {
+        "organic": "Biological Trichoderma residue management to accelerate infected stover breakdown.",
+        "chemical": "Strobilurin + triazole foliar fungicide around tasseling when disease threatens ear leaf.",
+        "cultural": "Rotate out of continuous corn and till or manage infected surface crop residue."
+      }
+    },
+    "Corn_(maize)___Common_rust_": {
+      "id": 8,
+      "crop": "Corn (Maize)",
+      "displayName": "Corn Common Rust",
+      "scientificName": "Puccinia sorghi",
+      "type": "fungal",
+      "severity": "Moderate",
+      "color": "#eab308",
+      "diagnosis": "Airborne rust pathogen forming elongated cinnamon-brown powdery pustules (uredinia) on both leaf surfaces.",
+      "symptoms": [
+        "Cinnamon-brown oval pustules erupting through leaf epidermis",
+        "Pustules appearing symmetrically on upper and lower surfaces",
+        "Darkening of pustules to black telia late in season"
+      ],
+      "treatment": {
+        "organic": "Sulfur dust in small sweet-corn plots prior to silking.",
+        "chemical": "Pyraclostrobin or azoxystrobin + propiconazole when pustules exceed threshold on sweet corn.",
+        "cultural": "Select rust-resistant maize hybrids and plant early to escape peak spore load."
+      }
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "id": 9,
+      "crop": "Corn (Maize)",
+      "displayName": "Corn Northern Leaf Blight",
+      "scientificName": "Exserohilum turcicum",
+      "type": "fungal",
+      "severity": "High",
+      "color": "#f97316",
+      "diagnosis": "Fungal blight forming long elliptical grayish-green to tan cigar-shaped necrotic lesions across corn foliage.",
+      "symptoms": [
+        "Large 2.5-15 cm cigar-shaped gray-green to tan lesions",
+        "Dark olive-black fungal sporulation on lesions under humid conditions",
+        "Severe loss of photosynthetic area above the ear leaf"
+      ],
+      "treatment": {
+        "organic": "Copper-based protectants in specialty plots plus rapid residue decomposition.",
+        "chemical": "QoI + DMI foliar fungicides applied at VT/R1 if lesions reach upper leaves.",
+        "cultural": "Use hybrids with Ht resistance genes and practice 1-2 year crop rotation."
+      }
+    },
+    "Corn_(maize)___healthy": {
+      "id": 10,
+      "crop": "Corn (Maize)",
+      "displayName": "Healthy Corn Foliage",
+      "scientificName": "Zea mays",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Vigorous healthy maize leaf displaying uniform parallel venation and rich chlorophyll levels with no pustules or blight.",
+      "symptoms": [
+        "Deep uniform green blade with prominent pale midrib",
+        "Parallel veins free of necrotic streaks or rust uredinia",
+        "No chlorotic blighting"
+      ],
+      "treatment": {
+        "organic": "Maintain balanced nitrogen fertilization and soil organic matter.",
+        "chemical": "No fungicide needed.",
+        "cultural": "Continue weekly field scouting during vegetative and silking stages."
+      }
+    },
+    "Grape___Black_rot": {
+      "id": 11,
+      "crop": "Grape",
+      "displayName": "Grape Black Rot",
+      "scientificName": "Guignardia bidwellii",
+      "type": "fungal",
+      "severity": "High",
+      "color": "#ef4444",
+      "diagnosis": "Destructive viticultural fungal disease forming reddish-brown spots dotted with black pycnidia and shriveling berries into hard black mummies.",
+      "symptoms": [
+        "Circular tan-brown leaf lesions with dark brown margins",
+        "Ring of tiny black pinhead pycnidia inside lesions",
+        "Shriveled black mummified berries"
+      ],
+      "treatment": {
+        "organic": "Wettable sulfur and fixed copper sprays applied strictly from early shoot growth through bloom.",
+        "chemical": "Mancozeb, myclobutanil, or captan timed carefully from 3-inch shoot to veraison.",
+        "cultural": "Remove all berry mummies during winter pruning and maintain open canopy trellising."
+      }
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "id": 12,
+      "crop": "Grape",
+      "displayName": "Grape Esca (Black Measles)",
+      "scientificName": "Phaeomoniella chlamydospora",
+      "type": "fungal",
+      "severity": "High",
+      "color": "#ef4444",
+      "diagnosis": "Vascular trunk-disease complex producing characteristic tiger-stripe interveinal chlorosis and necrosis on grape leaves.",
+      "symptoms": [
+        "Distinctive tiger-stripe chlorotic and necrotic bands between main veins",
+        "Dark speckles on berry skins",
+        "Internal spongy white-rot decay in vine wood"
+      ],
+      "treatment": {
+        "organic": "Apply Trichoderma atroviride wound protectants immediately after pruning cuts.",
+        "chemical": "Foliar sprays are ineffective once systemic; protect pruning wounds with approved wound sealants.",
+        "cultural": "Prune late in winter during dry weather, avoid large pruning wounds, and remove dead cordons."
+      }
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "id": 13,
+      "crop": "Grape",
+      "displayName": "Grape Isariopsis Leaf Blight",
+      "scientificName": "Pseudocercospora vitis",
+      "type": "fungal",
+      "severity": "Moderate",
+      "color": "#eab308",
+      "diagnosis": "Late-season fungal leaf spot creating irregular dark brown-purple patches that can cause premature vine defoliation.",
+      "symptoms": [
+        "Irregular dark brown to purplish-black blotches on mature leaves",
+        "Yellowing around coalescing spots",
+        "Premature leaf senescence before harvest"
+      ],
+      "treatment": {
+        "organic": "Bordeaux mixture or fixed copper sprays in late summer.",
+        "chemical": "Mancozeb or copper oxychloride foliar applications.",
+        "cultural": "Improve canopy airflow by shoot positioning and remove fallen infected leaves."
+      }
+    },
+    "Grape___healthy": {
+      "id": 14,
+      "crop": "Grape",
+      "displayName": "Healthy Grape Foliage",
+      "scientificName": "Vitis vinifera",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy grapevine leaf with vibrant lobed lamina, clean palmately-branched veins, and no necrosis or tiger-striping.",
+      "symptoms": [
+        "Even green coloration across lobed leaf blade",
+        "No pycnidia-ringed spots or interveinal scorching",
+        "Turgid petiole and crisp serrations"
+      ],
+      "treatment": {
+        "organic": "Continue canopy management and organic soil nutrition.",
+        "chemical": "No chemical control required.",
+        "cultural": "Maintain balanced shoot thinning and morning sunlight exposure."
+      }
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "id": 15,
+      "crop": "Citrus / Orange",
+      "displayName": "Citrus Greening (Huanglongbing)",
+      "scientificName": "Candidatus Liberibacter asiaticus",
+      "type": "bacterial",
+      "severity": "Critical",
+      "color": "#ef4444",
+      "diagnosis": "Fatal phloem-limited bacterial disease vectored by the Asian citrus psyllid, producing asymmetric blotchy mottling across leaves.",
+      "symptoms": [
+        "Asymmetric blotchy yellow mottling crossing midrib boundaries",
+        "Corked thickened leaf veins",
+        "Lopsided bitter fruit failing to color properly"
+      ],
+      "treatment": {
+        "organic": "No cure exists once infected; control psyllid vectors with horticultural oil/kaolin clay.",
+        "chemical": "Target Asian citrus psyllid vectors with registered systemic/contact insecticides; antibiotic trunk therapy only under regulatory permit.",
+        "cultural": "Promptly remove confirmed HLB-positive trees, source certified clean nursery stock, and report to local ag quarantine."
+      }
+    },
+    "Peach___Bacterial_spot": {
+      "id": 16,
+      "crop": "Peach",
+      "displayName": "Peach Bacterial Spot",
+      "scientificName": "Xanthomonas arboricola pv. pruni",
+      "type": "bacterial",
+      "severity": "High",
+      "color": "#f97316",
+      "diagnosis": "Bacterial disease generating angular water-soaked spots that drop out to leave a tattered shot-hole appearance on peach leaves.",
+      "symptoms": [
+        "Small angular purple-brown leaf lesions bounded by veins",
+        "Necrotic tissue dropping out creating shot-hole perforations",
+        "Sunken pitted lesions on fruit"
+      ],
+      "treatment": {
+        "organic": "Low-rate fixed copper sprays during leaf fall and bud swell.",
+        "chemical": "Oxytetracycline or copper-mancozeb programs at petal fall and shuck split.",
+        "cultural": "Avoid sandy wind-exposed sites and choose bacterial-spot tolerant peach varieties."
+      }
+    },
+    "Peach___healthy": {
+      "id": 17,
+      "crop": "Peach",
+      "displayName": "Healthy Peach Foliage",
+      "scientificName": "Prunus persica",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy lanceolate peach leaf showing uniform green tone without shot-hole perforations or leaf curl distortion.",
+      "symptoms": [
+        "Long smooth green blade free of angular spots or perforations",
+        "Normal midrib curvature without blistering",
+        "Clean healthy margin"
+      ],
+      "treatment": {
+        "organic": "Maintain composted orchard floor and seasonal dormant sprays only as preventative.",
+        "chemical": "No treatment required.",
+        "cultural": "Maintain open-vase pruning for sunlight penetration and airflow."
+      }
+    },
+    "Pepper,_bell___Bacterial_spot": {
+      "id": 18,
+      "crop": "Bell Pepper",
+      "displayName": "Bell Pepper Bacterial Spot",
+      "scientificName": "Xanthomonas euvesicatoria",
+      "type": "bacterial",
+      "severity": "High",
+      "color": "#f97316",
+      "diagnosis": "Warm-weather bacterial pathogen producing water-soaked lesions that turn dark brown with raised scabby undersides and heavy leaf drop.",
+      "symptoms": [
+        "Small water-soaked spots expanding to irregular brown lesions",
+        "Yellow chlorotic halos causing premature leaf abscission",
+        "Raised scabby blisters on fruit"
+      ],
+      "treatment": {
+        "organic": "Fixed copper bactericide tank-mixed with Bacillus amyloliquefaciens bio-protectants.",
+        "chemical": "Copper hydroxide + mancozeb sprays (where copper resistance is low).",
+        "cultural": "Use certified hot-water-treated seed, switch to drip irrigation, and rotate 2-3 years away from Solanaceae."
+      }
+    },
+    "Pepper,_bell___healthy": {
+      "id": 19,
+      "crop": "Bell Pepper",
+      "displayName": "Healthy Bell Pepper Foliage",
+      "scientificName": "Capsicum annuum",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy bell pepper leaf showing glossy uniform green tissue with zero bacterial water-soaking or defoliation.",
+      "symptoms": [
+        "Glossy smooth deep-green ovate blade",
+        "No water-soaked lesions or chlorotic halos",
+        "Healthy petiole attachment"
+      ],
+      "treatment": {
+        "organic": "Continue kelp/compost tea foliar care and mulching.",
+        "chemical": "No intervention needed.",
+        "cultural": "Water consistently at root zone and sanitize stakes between plantings."
+      }
+    },
+    "Potato___Early_blight": {
+      "id": 20,
+      "crop": "Potato",
+      "displayName": "Potato Early Blight",
+      "scientificName": "Alternaria solani",
+      "type": "fungal",
+      "severity": "High",
+      "color": "#f97316",
+      "diagnosis": "Necrotrophic fungal infection creating characteristic concentric bullseye target lesions on older potato foliage.",
+      "symptoms": [
+        "Dark brown target-board concentric rings inside lesions",
+        "Yellowing senescence spreading from lower leaves",
+        "Sunken dark dry-rot lesions on tubers if unchecked"
+      ],
+      "treatment": {
+        "organic": "Bacillus subtilis biologicals or copper octanoate started at early symptom onset.",
+        "chemical": "Azoxystrobin, boscalid, or chlorothalonil rotated across FRAC groups.",
+        "cultural": "Maintain adequate nitrogen/potassium fertility and rotate out of Solanaceae for 3 years."
+      }
+    },
+    "Potato___Late_blight": {
+      "id": 21,
+      "crop": "Potato",
+      "displayName": "Potato Late Blight",
+      "scientificName": "Phytophthora infestans",
+      "type": "fungal",
+      "severity": "Critical",
+      "color": "#ef4444",
+      "diagnosis": "Aggressive oomycete water-mold capable of total canopy destruction in cool damp weather, identical to the pathogen behind the 1840s blight.",
+      "symptoms": [
+        "Irregular dark water-soaked lesions with pale green margins",
+        "White cottony sporangiophores beneath leaf edges in morning dew",
+        "Rapid stem blackening and foul-smelling foliar collapse"
+      ],
+      "treatment": {
+        "organic": "Preventative fixed copper applied strictly before cool wet weather fronts.",
+        "chemical": "Oomycete-specific fungicides (mandipropamid, cymoxanil, or fluopicolide) immediately upon alert.",
+        "cultural": "Destroy cull piles/volunteers, hill soil over tubers, and bag/remove infected haulms."
+      }
+    },
+    "Potato___healthy": {
+      "id": 22,
+      "crop": "Potato",
+      "displayName": "Healthy Potato Foliage",
+      "scientificName": "Solanum tuberosum",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy potato leaflet with robust chlorophyll density and intact margins without early or late blight lesions.",
+      "symptoms": [
+        "Rich green compound leaflets free of target spots or water-soaking",
+        "Intact venation and turgid texture",
+        "No chlorotic necrosis"
+      ],
+      "treatment": {
+        "organic": "Maintain well-drained hilled ridges and compost amendments.",
+        "chemical": "No chemical intervention required.",
+        "cultural": "Monitor local blight weather forecasts and irrigate early in morning."
+      }
+    },
+    "Raspberry___healthy": {
+      "id": 23,
+      "crop": "Raspberry",
+      "displayName": "Healthy Raspberry Foliage",
+      "scientificName": "Rubus idaeus",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy serrated raspberry leaf exhibiting crisp venation and uniform green pigment without rust or anthracnose spotting.",
+      "symptoms": [
+        "Crisp doubly-serrated green leaflets",
+        "No orange rust pustules or powdery coating",
+        "Healthy cane and leaf vigor"
+      ],
+      "treatment": {
+        "organic": "Maintain organic mulch and air circulation along trellises.",
+        "chemical": "No chemical intervention required.",
+        "cultural": "Prune spent floricanes promptly after harvest."
+      }
+    },
+    "Soybean___healthy": {
+      "id": 24,
+      "crop": "Soybean",
+      "displayName": "Healthy Soybean Foliage",
+      "scientificName": "Glycine max",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy trifoliate soybean leaf free of frogeye spot, rust pustules, or bacterial pustule blight.",
+      "symptoms": [
+        "Uniform emerald green ovate-lanceolate leaf blade",
+        "Clean leaf veins and smooth cuticle",
+        "No chlorotic mottling"
+      ],
+      "treatment": {
+        "organic": "Support rhizobial nodulation with clean soil rotation.",
+        "chemical": "No fungicide needed.",
+        "cultural": "Continue crop scouting through pod fill stages."
+      }
+    },
+    "Squash___Powdery_mildew": {
+      "id": 25,
+      "crop": "Squash",
+      "displayName": "Squash Powdery Mildew",
+      "scientificName": "Podosphaera xanthii",
+      "type": "fungal",
+      "severity": "Moderate",
+      "color": "#eab308",
+      "diagnosis": "Fungal pathogen forming chalky white powdery colonies across upper and lower cucurbit leaf blades, reducing photosynthesis and yield.",
+      "symptoms": [
+        "Chalky white circular powdery spots coalescing across leaves",
+        "Gradual yellowing and drying of heavily coated leaves",
+        "Premature vine senescence exposing fruit to sunscald"
+      ],
+      "treatment": {
+        "organic": "Potassium bicarbonate, neem oil, or sulfur sprays thoroughly wetting both leaf faces.",
+        "chemical": "Myclobutanil, quinoxyfen, or chlorothalonil rotated across modes of action.",
+        "cultural": "Plant PM-resistant squash cultivars and improve spacing between hills."
+      }
+    },
+    "Strawberry___Leaf_scorch": {
+      "id": 26,
+      "crop": "Strawberry",
+      "displayName": "Strawberry Leaf Scorch",
+      "scientificName": "Diplocarpon earliana",
+      "type": "fungal",
+      "severity": "Moderate",
+      "color": "#f97316",
+      "diagnosis": "Fungal pathogen forming numerous dark purplish blotches that merge until leaves appear dry and scorched around margins.",
+      "symptoms": [
+        "Irregular dark purple to reddish blotches (3-6 mm) without white centers",
+        "Glossy black acervuli fruiting dots inside spots",
+        "Reddish-brown leaf scorching and upward curl"
+      ],
+      "treatment": {
+        "organic": "Renovate beds cleanly and apply fixed copper or sulfur sprays early.",
+        "chemical": "Captan or thiophanate-methyl foliar fungicide rotation.",
+        "cultural": "Remove old infected foliage post-harvest, use straw mulch, and switch to drip watering."
+      }
+    },
+    "Strawberry___healthy": {
+      "id": 27,
+      "crop": "Strawberry",
+      "displayName": "Healthy Strawberry Foliage",
+      "scientificName": "Fragaria × ananassa",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Healthy trifoliate strawberry foliage displaying rich green serrated leaflets free of purple leaf-scorch blotches.",
+      "symptoms": [
+        "Uniform green toothed leaflets",
+        "No purple scorch lesions or fruiting bodies",
+        "Strong petiole and runner vigor"
+      ],
+      "treatment": {
+        "organic": "Maintain clean straw mulch under crowns.",
+        "chemical": "No chemical treatment required.",
+        "cultural": "Use drip irrigation to keep crowns and foliage dry."
+      }
+    },
+    "Tomato___Bacterial_spot": {
+      "id": 28,
+      "crop": "Tomato",
+      "displayName": "Tomato Bacterial Spot",
+      "scientificName": "Xanthomonas perforans",
+      "type": "bacterial",
+      "severity": "Moderate",
+      "color": "#eab308",
+      "diagnosis": "Bacterial foliar pathogen forming numerous small angular dark water-soaked speckles that blister leaves and fruit under warm humid conditions.",
+      "symptoms": [
+        "Small 2-3 mm water-soaked dark brown-black spots",
+        "Angular lesions often confined between leaf veins with yellow halos",
+        "Shot-hole tearing or necrotic blighting when spots coalesce"
+      ],
+      "treatment": {
+        "organic": "Fixed copper bactericides combined with Bacillus amyloliquefaciens (Serenade) bio-fungicide.",
+        "chemical": "Copper octanoate or copper hydroxide + mancozeb preventative applications.",
+        "cultural": "Avoid handling plants while damp; use certified pathogen-free seed and sanitize stakes/tools."
+      }
+    },
+    "Tomato___Early_blight": {
+      "id": 29,
+      "crop": "Tomato",
+      "displayName": "Tomato Early Blight",
+      "scientificName": "Alternaria solani",
+      "type": "fungal",
+      "severity": "High",
+      "color": "#f97316",
+      "diagnosis": "Fungal disease exhibiting classic target-board concentric necrotic rings primarily starting on mature lower tomato foliage.",
+      "symptoms": [
+        "Concentric dark brown rings resembling a bullseye target",
+        "Chlorotic yellow halos surrounding necrotic spots",
+        "Premature lower-canopy yellowing and defoliation"
+      ],
+      "treatment": {
+        "organic": "Copper soap or Bacillus subtilis / Trichoderma harzianum bio-fungicide applied every 7 days.",
+        "chemical": "Chlorothalonil, mancozeb, or azoxystrobin fungicide rotation to prevent resistance.",
+        "cultural": "Prune bottom 20-30 cm of foliage to block soil-splash spores and apply clean straw mulch."
+      }
+    },
+    "Tomato___Late_blight": {
+      "id": 30,
+      "crop": "Tomato",
+      "displayName": "Tomato Late Blight",
+      "scientificName": "Phytophthora infestans",
+      "type": "fungal",
+      "severity": "Critical",
+      "color": "#ef4444",
+      "diagnosis": "Severe oomycete infection causing rapid water-soaked necrotic blighting and stem rot under cool, wet conditions.",
+      "symptoms": [
+        "Large irregular water-soaked brown-black leaf lesions",
+        "Pale green border halos and white fuzzy mold on undersides in high humidity",
+        "Rapid foliar collapse spreading across stems and fruit"
+      ],
+      "treatment": {
+        "organic": "Preventative copper hydroxide sprays every 5-7 days prior to wet weather.",
+        "chemical": "Chlorothalonil or mancozeb protectants; mandipropamid/cymoxanil for active oomycete outbreaks.",
+        "cultural": "Bag and remove blighted foliage immediately (do not compost); use strict root drip irrigation."
+      }
+    },
+    "Tomato___Leaf_Mold": {
+      "id": 31,
+      "crop": "Tomato",
+      "displayName": "Tomato Leaf Mold",
+      "scientificName": "Passalora fulva",
+      "type": "fungal",
+      "severity": "Moderate",
+      "color": "#eab308",
+      "diagnosis": "High-humidity fungal pathogen producing pale yellow upper blotches paired with olive-green velvety mold underneath tomato leaves.",
+      "symptoms": [
+        "Diffuse pale green to yellow spots on upper leaf surface",
+        "Velvety olive-green to grayish-purple spore masses underneath",
+        "Leaf curling, withering, and premature lower defoliation"
+      ],
+      "treatment": {
+        "organic": "Remove severely affected lower leaves and apply copper or potassium bicarbonate sprays.",
+        "chemical": "Chlorothalonil, mancozeb, or difenoconazole fungicides when greenhouse RH exceeds 85%.",
+        "cultural": "Ventilate greenhouses/tunnels aggressively to drop relative humidity below 85%."
+      }
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "id": 32,
+      "crop": "Tomato",
+      "displayName": "Tomato Septoria Leaf Spot",
+      "scientificName": "Septoria lycopersici",
+      "type": "fungal",
+      "severity": "High",
+      "color": "#f97316",
+      "diagnosis": "Fungal pathogen generating numerous small circular gray-centered spots studded with dark pycnidia fruiting bodies on older leaves.",
+      "symptoms": [
+        "Numerous small (1-3 mm) circular spots with dark brown rims and tan-gray centers",
+        "Tiny black dot-like pycnidia visible inside lesion centers",
+        "Rapid bottom-up defoliation leaving fruit exposed to sunscald"
+      ],
+      "treatment": {
+        "organic": "Copper fungicide + Bacillus subtilis bio-control starting at first lower-leaf symptoms.",
+        "chemical": "Chlorothalonil or mancozeb applied at 7-10 day intervals during wet weather.",
+        "cultural": "Mulch soil heavily, water strictly at root base, and rotate out of tomatoes for 3 years."
+      }
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "id": 33,
+      "crop": "Tomato",
+      "displayName": "Tomato Two-Spotted Spider Mite",
+      "scientificName": "Tetranychus urticae",
+      "type": "pest",
+      "severity": "Moderate",
+      "color": "#eab308",
+      "diagnosis": "Microscopic sap-feeding arachnid infestation creating fine yellow-white stippling, bronzed dried foliage, and silk webbing during hot dry weather.",
+      "symptoms": [
+        "Fine pale yellow/white stippling speckles on upper leaf surfaces",
+        "Bronzing and drying of curled leaf margins",
+        "Fine silk webbing underneath leaves in heavy infestations"
+      ],
+      "treatment": {
+        "organic": "Horticultural insecticidal soap, neem oil hitting leaf undersides, or predatory mites (Phytoseiulus persimilis).",
+        "chemical": "Selective miticide/abamectin only where predatory biocontrol cannot suppress population.",
+        "cultural": "Reduce plant water stress, avoid broad-spectrum sprays that kill beneficial predators, and clear dusty weeds."
+      }
+    },
+    "Tomato___Target_Spot": {
+      "id": 34,
+      "crop": "Tomato",
+      "displayName": "Tomato Target Spot",
+      "scientificName": "Corynespora cassiicola",
+      "type": "fungal",
+      "severity": "Moderate",
+      "color": "#f97316",
+      "diagnosis": "Fungal leaf spot creating brown lesions with faint concentric rings that expand and coalesce into necrotic blighting in warm humid climates.",
+      "symptoms": [
+        "Light-brown circular lesions developing dark concentric rings",
+        "Faint yellow halos around coalescing spots",
+        "Sunken necrotic pitting on exposed fruit"
+      ],
+      "treatment": {
+        "organic": "Preventative copper-sulfur or Bacillus subtilis applications under high humidity.",
+        "chemical": "Azoxystrobin, difenoconazole, or chlorothalonil fungicide rotation.",
+        "cultural": "Maximize canopy aeration via trellising and prune dense sucker growth."
+      }
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "id": 35,
+      "crop": "Tomato",
+      "displayName": "Tomato Yellow Leaf Curl Virus",
+      "scientificName": "Tomato yellow leaf curl virus (Begomovirus)",
+      "type": "viral",
+      "severity": "Critical",
+      "color": "#ef4444",
+      "diagnosis": "Whitefly-transmitted viral infection causing upward leaf cupping, interveinal yellowing, and severe stunting with dramatic fruit loss.",
+      "symptoms": [
+        "Pronounced upward cupping and curling of young terminal leaflets",
+        "Bright yellow chlorosis along leaf margins and interveinal zones",
+        "Severe plant stunting and flower abscission"
+      ],
+      "treatment": {
+        "organic": "No chemical cure exists; suppress Bemisia tabaci whitefly vectors using neem/insecticidal soaps and yellow sticky traps.",
+        "chemical": "Manage whitefly vectors with targeted selective insecticides (avoid harming pollinators).",
+        "cultural": "Rogue and bag infected plants immediately; use reflective silver mulch and Ty-1/Ty-3 TYLCV-resistant varieties."
+      }
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "id": 36,
+      "crop": "Tomato",
+      "displayName": "Tomato Mosaic Virus",
+      "scientificName": "Tomato mosaic virus (Tobamovirus)",
+      "type": "viral",
+      "severity": "High",
+      "color": "#f97316",
+      "diagnosis": "Highly stable mechanically transmitted tobamovirus creating alternating light-green/dark-green mottling and distorted fern-like leaflets.",
+      "symptoms": [
+        "Mottled mosaic pattern of pale and dark green patches on lamina",
+        "Malformed narrow fern-like or curled leaflets",
+        "Uneven fruit ripening and internal browning"
+      ],
+      "treatment": {
+        "organic": "No viral cure exists; prevent mechanical spread by sanitizing hands/tools with skim milk solution or 10% trisodium phosphate.",
+        "chemical": "No chemical virucide exists.",
+        "cultural": "Remove infected plants without brushing neighbors, wash hands after tobacco contact, and plant Tm-2 resistant hybrids."
+      }
+    },
+    "Tomato___healthy": {
+      "id": 37,
+      "crop": "Tomato",
+      "displayName": "Healthy Tomato Foliage",
+      "scientificName": "Solanum lycopersicum",
+      "type": "healthy",
+      "severity": "Optimal",
+      "color": "#10b981",
+      "diagnosis": "Optimal foliar vigor. Uniform chlorophyll distribution across tomato leaflets with intact cellular cuticle and zero necrotic spotting.",
+      "symptoms": [
+        "Consistent rich green coloration across lobed leaflets",
+        "Intact vein architecture free of chlorosis or necrotic halos",
+        "Turgid normal leaflet expansion"
+      ],
+      "treatment": {
+        "organic": "Continue balanced compost amendments and drip irrigation.",
+        "chemical": "No synthetic fungicide or bactericide intervention required.",
+        "cultural": "Maintain consistent root watering, balanced N-P-K nutrition, and routine scouting."
+      }
+    }
+  }
+}

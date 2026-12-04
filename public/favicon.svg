@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#0c0d0e"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#e65c24" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Stylized Monogram P -->
+  <path d="M22 44V20H36C41 20 44 23 44 27.5C44 32 41 35 36 35H22" stroke="#f4f3ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Glowing Coral Accent Dot -->
+  <circle cx="36" cy="44" r="3.5" fill="#e65c24"/>
+</svg>

@@ -1,0 +1,81 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment secrets and local credentials
+.env*
+!/.env.example
+!/backend/.env.example
+.aws/
+.ssh/
+.kaggle/
+.npmrc
+.pypirc
+.netrc
+_netrc
+.git-credentials
+credentials.json
+credentials.local.json
+service-account*.json
+secrets.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# vercel
+.vercel
+
+# onnxruntime-web runtime artifacts copied by postinstall
+/public/ort/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local verification environments and generated QA output
+/.qa/
+/.qa-venv/
+/test-results/
+/playwright-report/
+/.next-qa/
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.cache/
