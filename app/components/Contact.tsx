@@ -126,7 +126,7 @@ export function Contact() {
             </motion.div>
           </div>
           <p className="text-slate-400 font-space text-sm sm:text-base max-w-xl">
-            Final-year CSE undergrad building real things — open for internships, campus placements, open-source collabs, and hackathon teams.
+            Software developer available for internships, campus placements, open-source collabs, and hackathon teams.
           </p>
         </div>
 

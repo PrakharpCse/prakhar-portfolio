@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Prakhar Piyush | CS Undergrad & Software Developer",
+  title: "Prakhar Piyush | Software Developer",
   description:
-    "Portfolio of Prakhar Piyush, a Computer Science & Engineering student at Adamas University building web apps, REST APIs, database systems, and IoT solutions.",
+    "Portfolio of Prakhar Piyush, a software developer building web apps, REST APIs, database systems, and IoT solutions.",
   keywords: [
     "Prakhar Piyush",
-    "Computer Science Student",
     "Software Developer Kolkata",
     "Adamas University",
     "Python Developer",
@@ -18,16 +17,16 @@ export const metadata: Metadata = {
   authors: [{ name: "Prakhar Piyush" }],
   openGraph: {
     type: "website",
-    title: "Prakhar Piyush | CS Undergrad & Software Developer",
+    title: "Prakhar Piyush | Software Developer",
     description:
-      "Portfolio of Prakhar Piyush, a Computer Science & Engineering student at Adamas University building web apps, REST APIs, database systems, and IoT solutions.",
+      "Portfolio of Prakhar Piyush, a software developer building web apps, REST APIs, database systems, and IoT solutions.",
     siteName: "Prakhar Piyush Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prakhar Piyush | CS Undergrad & Software Developer",
+    title: "Prakhar Piyush | Software Developer",
     description:
-      "Portfolio of Prakhar Piyush, a Computer Science & Engineering student at Adamas University building web apps, REST APIs, database systems, and IoT solutions.",
+      "Portfolio of Prakhar Piyush, a software developer building web apps, REST APIs, database systems, and IoT solutions.",
   },
   robots: {
     index: true,

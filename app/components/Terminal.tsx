@@ -34,8 +34,8 @@ export function TerminalPlayground() {
         newLogs.push({ text: "Available commands: bio, skills, projects, education, certs, contact, clear", type: "output" });
         break;
       case "bio":
-        newLogs.push({ text: "Prakhar Piyush | B.Tech CSE @ Adamas University Kolkata (CGPA: 7.26)", type: "output" });
-        newLogs.push({ text: "Summary: CS student with hands-on experience in Python, Java, JS, Flask, SQL, React, Next.js & ML.", type: "output" });
+        newLogs.push({ text: "Prakhar Piyush | Software Developer", type: "output" });
+        newLogs.push({ text: "Summary: Software developer with project experience in Python, Java, JS, Flask, SQL, React, Next.js & ML.", type: "output" });
         break;
       case "skills":
         newLogs.push({ text: "Languages: Python, Java, JavaScript | Core: OOP, Data Structures", type: "accent" });
@@ -87,7 +87,7 @@ print(f"Loaded profile: {prakhar.name} ({prakhar.degree})")`;
 
   const jsonCode = `{
   "developer": "Prakhar Piyush",
-  "role": "Computer Science & Engineering Student",
+  "role": "Software Developer",
   "education": {
     "degree": "B.Tech in Computer Science and Engineering",
     "institution": "Adamas University, Kolkata",
@@ -198,7 +198,7 @@ print(f"Loaded profile: {prakhar.name} ({prakhar.degree})")`;
             <code>
               {`{\n`}
               {`  "developer": "Prakhar Piyush",\n`}
-              {`  "role": "Computer Science & Engineering Student",\n`}
+              {`  "role": "Software Developer",\n`}
               {`  "education": {\n`}
               {`    "degree": "B.Tech in Computer Science & Engineering",\n`}
               {`    "institution": "Adamas University, Kolkata",\n`}

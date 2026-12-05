@@ -46,7 +46,7 @@ export function Navbar() {
                 PRAKHAR PIYUSH
               </span>
               <span className="font-mono text-[10px] text-slate-400 -mt-1 tracking-wider uppercase">
-                Software Dev
+                Software Developer
               </span>
             </div>
           </a>

@@ -11,7 +11,7 @@ const timelineData = [
     period: "2023 – 2027",
     status: "CGPA: 7.26 / 10",
     description:
-      "Computer Science and Engineering undergraduate program covering Object-Oriented Programming, Data Structures, Relational Databases, REST API architecture, and Software Engineering.",
+      "Currently in the final year of this B.Tech CSE program, with coursework in Object-Oriented Programming, Data Structures, Relational Databases, REST API architecture, and Software Engineering.",
     highlights: [
       "Adamas University, Kolkata (2023–2027)",
       "Current CGPA: 7.26 / 10.0",

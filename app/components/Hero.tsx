@@ -81,7 +81,7 @@ export function Hero() {
         >
           <span className="text-xs font-mono text-[#e65c24] tracking-widest uppercase font-semibold flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#e65c24] animate-ping" />
-            COMPUTER SCIENCE &amp; ENGINEERING STUDENT
+            SOFTWARE DEVELOPER
           </span>
           <h1 className="font-syne text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter text-white leading-[0.9] break-words">
             <ScrambleText text="PRAKHAR" />{" "}
@@ -107,7 +107,7 @@ export function Hero() {
               className="text-base sm:text-lg text-slate-300 font-space leading-relaxed max-w-2xl"
             >
               Hands-on experience in Python, JavaScript, Flask, SQL, React.js, Next.js, and IoT-based monitoring systems. 
-              Currently pursuing <span className="text-white font-semibold underline decoration-[#e65c24]">B.Tech in CSE at Adamas University, Kolkata</span> (CGPA: 7.26). Seeking an entry-level technical role.
+              I build <span className="text-white font-semibold underline decoration-[#e65c24]">web and IoT projects</span> and am seeking an entry-level technical role.
             </motion.p>
 
             {/* Action Buttons */}
@@ -159,7 +159,7 @@ export function Hero() {
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-white z-20">
                     <div>
                       <p className="font-bold tracking-wider">PRAKHAR PIYUSH</p>
-                      <p className="text-[10px] text-slate-400">CSE DEVELOPER</p>
+                      <p className="text-[10px] text-slate-400">SOFTWARE DEVELOPER</p>
                     </div>
                     <span className="text-xs font-bold text-[#e65c24]">KOLKATA, IN</span>
                   </div>

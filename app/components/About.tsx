@@ -44,7 +44,7 @@ export function About() {
             ABOUT <span className="text-gradient-orange">ME</span>
           </h2>
           <p className="text-slate-400 font-space text-sm sm:text-base max-w-xl">
-            Computer Science student seeking an entry-level technical role to apply problem-solving and development skills.
+            Software developer seeking an entry-level technical role.
           </p>
         </motion.div>
 
@@ -63,7 +63,7 @@ export function About() {
                 Professional Summary
               </h3>
               <p className="text-slate-300 font-space text-sm sm:text-base leading-relaxed">
-                Computer Science and Engineering student with hands-on experience in Python, JavaScript, Flask, SQL, and web development through academic and practice projects. Worked on REST APIs, database integration, IoT-based monitoring, machine learning, and responsive web applications.
+                I’m a final-year B.Tech CSE student at Adamas University with hands-on experience in Python, JavaScript, Flask, SQL, and web development through academic and practice projects. Worked on REST APIs, database integration, IoT-based monitoring, machine learning, and responsive web applications.
               </p>
               <p className="text-slate-400 font-space text-sm leading-relaxed">
                 Seeking an entry-level technical role to apply problem-solving and development skills while learning and working with new technologies.
@@ -155,7 +155,7 @@ export function About() {
             </div>
 
             <div className="pt-4 border-t border-white/10 text-xs font-mono text-slate-400 flex items-center justify-between">
-              <span>Status: Active CSE Student</span>
+              <span>Status: Final-year B.Tech CSE</span>
               <span className="text-amber-400 font-bold">2023–2027</span>
             </div>
           </motion.div>

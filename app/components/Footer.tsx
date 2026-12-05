@@ -20,7 +20,7 @@ export function Footer() {
                 PRAKHAR PIYUSH
               </span>
               <p className="text-[11px] font-mono text-slate-400">
-                CS &amp; Engineering Student • Adamas University &apos;27
+                Software Developer
               </p>
             </div>
           </div>
