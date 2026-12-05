@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useReducer } from "react";
 import { motion } from "framer-motion";
 import { 
   Cpu, 
@@ -23,87 +23,93 @@ interface CrowdVisualizerProps {
   isEmbedded?: boolean;
 }
 
+type Direction = "entry" | "exit";
+type TrafficEvent = { id: number; direction: Direction; occupancy: number; at: number; alarm: boolean };
+type Simulation = { entries: number; exits: number; history: TrafficEvent[]; running: boolean };
+type Action =
+  | { type: "toggle" }
+  | { type: "reset" }
+  | { type: "manual"; direction: Direction; capacity: number; at: number }
+  | { type: "auto"; roll: number; capacity: number; at: number };
+
+const initialSimulation: Simulation = { entries: 0, exits: 0, history: [], running: false };
+const trafficDelays = { low: [3500, 6500], medium: [1800, 4000], high: [1000, 2200] } as const;
+
+function reduceSimulation(state: Simulation, action: Action): Simulation {
+  if (action.type === "reset") return initialSimulation;
+  if (action.type === "toggle") return { ...state, running: !state.running };
+
+  const occupancy = state.entries - state.exits;
+  let direction: Direction;
+  if (action.type === "auto") {
+    if (!state.running) return state;
+    // Favor arrivals when quiet and departures as the space fills.
+    const arrivalChance = 0.85 - 0.6 * (occupancy / action.capacity);
+    direction = occupancy === 0 || (occupancy < action.capacity && action.roll < arrivalChance) ? "entry" : "exit";
+  } else {
+    direction = action.direction;
+  }
+  if (direction === "exit" && occupancy === 0) return state;
+
+  const entries = state.entries + Number(direction === "entry");
+  const exits = state.exits + Number(direction === "exit");
+  const threshold = Math.ceil(action.capacity * 5 / 6);
+  const event = {
+    id: entries + exits, direction, occupancy: entries - exits, at: action.at,
+    alarm: occupancy < threshold && entries - exits >= threshold,
+  };
+  return { ...state, entries, exits, history: [...state.history.slice(-10), event] };
+}
+
 export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerProps) {
-  // IoT State
-  const [crowdCount, setCrowdCount] = useState(18);
-  const [totalEntries, setTotalEntries] = useState(42);
-  const [totalExits, setTotalExits] = useState(24);
-  const [maxCapacity] = useState(30);
-  const [isAutoStreaming, setIsAutoStreaming] = useState(false);
+  const [simulation, dispatch] = useReducer(reduceSimulation, initialSimulation);
+  const [maxCapacity, setMaxCapacity] = useState(30);
+  const [intensity, setIntensity] = useState<keyof typeof trafficDelays>("medium");
   const [activeTab, setActiveTab] = useState<"hardware" | "telemetry" | "architecture">("hardware");
-  
-  // Real-time animation triggers
-  const [entryTriggered, setEntryTriggered] = useState(false);
-  const [exitTriggered, setExitTriggered] = useState(false);
-  const [packetStreaming, setPacketStreaming] = useState(false);
-  const [densityHistory, setDensityHistory] = useState<number[]>([12, 14, 15, 17, 16, 18, 19, 18, 20, 19, 18]);
+  const [flashingEvent, setFlashingEvent] = useState<TrafficEvent>();
 
-  // Derived alert state
-  const isAlertThreshold = crowdCount >= 25;
-  const isWarningThreshold = crowdCount >= 20 && crowdCount < 25;
-  const occupancyPercent = Math.min(100, Math.round((crowdCount / maxCapacity) * 100));
+  const { entries: totalEntries, exits: totalExits, running: isAutoStreaming, history: densityHistory } = simulation;
+  const crowdCount = totalEntries - totalExits;
+  const lastEvent = densityHistory.at(-1);
+  const criticalThreshold = Math.ceil(maxCapacity * 5 / 6);
+  const warningThreshold = Math.ceil(maxCapacity * 2 / 3);
+  const isAlertThreshold = crowdCount >= criticalThreshold;
+  const isWarningThreshold = crowdCount >= warningThreshold && !isAlertThreshold;
+  const occupancyPercent = Math.round(crowdCount / maxCapacity * 100);
+  const chartScale = Math.max(maxCapacity, ...densityHistory.map(event => event.occupancy));
+  const packetStreaming = !!lastEvent && flashingEvent === lastEvent;
+  const entryTriggered = packetStreaming && lastEvent.direction === "entry";
+  const exitTriggered = packetStreaming && lastEvent.direction === "exit";
 
-  // Trigger simulated entry event
-  const handleSimulateEntry = () => {
-    sfx.playSensorBeep(true);
-    setEntryTriggered(true);
-    setPacketStreaming(true);
-    
-    setCrowdCount(prev => {
-      const next = prev + 1;
-      if (next >= 25) {
-        setTimeout(() => sfx.playBuzzerAlert(), 150);
-      }
-      return next;
-    });
-    setTotalEntries(prev => prev + 1);
-    
-    setDensityHistory(prev => [...prev.slice(1), Math.min(maxCapacity + 5, crowdCount + 1)]);
+  useEffect(() => {
+    if (!lastEvent) return;
+    setFlashingEvent(lastEvent);
+    sfx.playSensorBeep(lastEvent.direction === "entry");
+    if (lastEvent.alarm) sfx.playBuzzerAlert();
+    const timeout = window.setTimeout(() => setFlashingEvent(undefined), 750);
+    return () => window.clearTimeout(timeout);
+  }, [lastEvent]);
 
-    setTimeout(() => setEntryTriggered(false), 600);
-    setTimeout(() => setPacketStreaming(false), 900);
-  };
-
-  // Trigger simulated exit event
-  const handleSimulateExit = () => {
-    sfx.playSensorBeep(false);
-    setExitTriggered(true);
-    setPacketStreaming(true);
-
-    setCrowdCount(prev => Math.max(0, prev - 1));
-    setTotalExits(prev => prev + 1);
-
-    setDensityHistory(prev => [...prev.slice(1), Math.max(0, crowdCount - 1)]);
-
-    setTimeout(() => setExitTriggered(false), 600);
-    setTimeout(() => setPacketStreaming(false), 900);
-  };
-
-  // Reset count
-  const handleReset = () => {
-    sfx.playClick();
-    setCrowdCount(0);
-    setTotalEntries(0);
-    setTotalExits(0);
-    setDensityHistory([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-  };
-
-  // Auto traffic simulation
   useEffect(() => {
     if (!isAutoStreaming) return;
-
-    const interval = setInterval(() => {
-      // 65% chance of entry, 35% chance of exit (or bias downward if full)
-      const shouldEnter = crowdCount >= maxCapacity ? Math.random() > 0.8 : Math.random() > 0.4;
-      if (shouldEnter) {
-        handleSimulateEntry();
-      } else {
-        handleSimulateExit();
-      }
-    }, 1800);
-
-    return () => clearInterval(interval);
-  }, [isAutoStreaming, crowdCount, maxCapacity]);
+    let timer: number | undefined;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+      const [min, max] = trafficDelays[intensity];
+      timer = window.setTimeout(() => {
+        if (document.hidden) return;
+        dispatch({ type: "auto", roll: Math.random(), capacity: maxCapacity, at: Date.now() });
+        schedule();
+      }, min + Math.random() * (max - min));
+    };
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [isAutoStreaming, intensity, maxCapacity]);
 
   return (
     <div className={`w-full rounded-2xl bg-[#0a0d14] border border-white/10 overflow-hidden shadow-2xl relative ${isEmbedded ? "" : "p-4 sm:p-6"}`}>
@@ -127,10 +133,10 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
             <div className="flex items-center gap-2">
               <span className="font-syne font-bold text-white text-sm">IOT CROWD TELEMETRY HUB</span>
               <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-400">
-                LIVE TWIN
+                SIMULATED
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">ESP32 • Dual IR Sensors (GPIO 26/27) • Flask API</p>
+            <p className="text-[11px] text-slate-400">Simulated sensor data · Runs in this browser</p>
           </div>
         </div>
 
@@ -154,7 +160,7 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            Live Chart
+            Telemetry Chart
           </button>
           <button
             onClick={() => { sfx.playClick(); setActiveTab("architecture"); }}
@@ -187,7 +193,7 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
             )}
             <span className="font-bold">
               {isAlertThreshold
-                ? "ALARM ACTIVE: DENSITY THRESHOLD EXCEEDED (BUZZER ON GPIO 25 SOUNDING)"
+                ? "SIMULATED ALARM: CRITICAL DENSITY THRESHOLD REACHED"
                 : isWarningThreshold
                 ? "MODERATE TRAFFIC: APPROACHING SAFE CAPACITY LIMIT"
                 : "NORMAL SYSTEM STATE: TRAFFIC FLOW WITHIN SAFE LIMITS"}
@@ -202,11 +208,80 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
                 className={`h-full transition-all duration-500 ${
                   isAlertThreshold ? "bg-red-500" : isWarningThreshold ? "bg-amber-400" : "bg-emerald-400"
                 }`}
-                style={{ width: `${occupancyPercent}%` }}
+                style={{ width: `${Math.min(100, occupancyPercent)}%` }}
               />
             </div>
             <span className="font-bold">{occupancyPercent}%</span>
           </div>
+        </div>
+
+        {/* Interactive Control Console */}
+        <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => dispatch({ type: "manual", direction: "entry", capacity: maxCapacity, at: Date.now() })}
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-2"
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>SIMULATE ENTRY (+1)</span>
+            </button>
+
+            <button
+              onClick={() => dispatch({ type: "manual", direction: "exit", capacity: maxCapacity, at: Date.now() })}
+              disabled={crowdCount === 0}
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 disabled:opacity-40 text-white font-bold tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-blue-500/20 flex items-center gap-2"
+            >
+              <UserMinus className="w-4 h-4" />
+              <span>SIMULATE EXIT (-1)</span>
+            </button>
+
+            <button
+              onClick={() => {
+                sfx.playClick();
+                dispatch({ type: "toggle" });
+              }}
+              className={`px-4 py-2.5 rounded-xl border font-bold transition-all flex items-center gap-2 ${
+                isAutoStreaming
+                  ? "bg-amber-500 text-black border-amber-400 shadow-lg shadow-amber-500/20 animate-pulse"
+                  : "bg-white/10 text-slate-200 border-white/10 hover:border-white/30"
+              }`}
+            >
+              {isAutoStreaming ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              <span>{isAutoStreaming ? "PAUSE AUTOMATIC TRAFFIC" : "START AUTOMATIC TRAFFIC"}</span>
+            </button>
+          </div>
+
+          <button
+            onClick={() => { sfx.playClick(); dispatch({ type: "reset" }); }}
+            className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white transition-all flex items-center gap-1.5"
+            title="Reset event history and stop automatic traffic"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset</span>
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-3 font-mono text-xs text-slate-300">
+          <label className="flex items-center gap-2">
+            Crowd capacity
+            <select value={maxCapacity} onChange={event => setMaxCapacity(Number(event.target.value))}
+              className="rounded-lg border border-white/10 bg-[#121622] px-2 py-1.5 text-white">
+              {[10, 20, 30, 50, 75, 100].map(capacity => <option key={capacity} value={capacity}>{capacity}</option>)}
+            </select>
+          </label>
+          <label className="flex items-center gap-2">
+            Traffic intensity
+            <select value={intensity} onChange={event => setIntensity(event.target.value as keyof typeof trafficDelays)}
+              className="rounded-lg border border-white/10 bg-[#121622] px-2 py-1.5 text-white">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <span className="self-center text-slate-400">
+            {lastEvent ? <>Last event: {lastEvent.direction} at <time dateTime={new Date(lastEvent.at).toISOString()}>
+              {new Date(lastEvent.at).toLocaleTimeString()}
+            </time></> : "No events yet"}
+          </span>
         </div>
 
         {/* TAB 1: HARDWARE INTERACTIVE SCHEMATIC */}
@@ -366,51 +441,7 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
               </div>
             </div>
 
-            {/* Interactive Control Console */}
-            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs">
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  onClick={handleSimulateEntry}
-                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-2"
-                >
-                  <UserPlus className="w-4 h-4" />
-                  <span>SIMULATE ENTRY (+1)</span>
-                </button>
 
-                <button
-                  onClick={handleSimulateExit}
-                  disabled={crowdCount === 0}
-                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 disabled:opacity-40 text-white font-bold tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-blue-500/20 flex items-center gap-2"
-                >
-                  <UserMinus className="w-4 h-4" />
-                  <span>SIMULATE EXIT (-1)</span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    sfx.playClick();
-                    setIsAutoStreaming(!isAutoStreaming);
-                  }}
-                  className={`px-4 py-2.5 rounded-xl border font-bold transition-all flex items-center gap-2 ${
-                    isAutoStreaming 
-                      ? "bg-amber-500 text-black border-amber-400 shadow-lg shadow-amber-500/20 animate-pulse" 
-                      : "bg-white/10 text-slate-200 border-white/10 hover:border-white/30"
-                  }`}
-                >
-                  {isAutoStreaming ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                  <span>{isAutoStreaming ? "PAUSE AUTO STREAM" : "AUTO FOOT-TRAFFIC"}</span>
-                </button>
-              </div>
-
-              <button
-                onClick={handleReset}
-                className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white transition-all flex items-center gap-1.5"
-                title="Reset simulation counter"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset</span>
-              </button>
-            </div>
           </div>
         )}
 
@@ -422,23 +453,27 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
               <div className="flex items-center justify-between font-mono text-xs">
                 <div className="flex items-center gap-2 text-slate-300">
                   <Activity className="w-4 h-4 text-[#e65c24]" />
-                  <span className="font-bold text-white">LIVE CROWD HISTORY BUFFER</span>
+                  <span className="font-bold text-white">SIMULATED CROWD HISTORY</span>
                 </div>
-                <span className="text-slate-400">CHART.JS EQUIVALENT LOG</span>
+                <span className="text-slate-400">LAST 11 EVENTS</span>
               </div>
 
               {/* Sparkline Visual */}
-              <div className="h-40 flex items-end gap-2 pt-6 pb-2 px-2 border-b border-l border-white/10 relative">
+              <div className="h-40 flex items-stretch gap-2 px-2 border-b border-l border-white/10 relative mb-4">
                 {/* Threshold Reference Line */}
-                <div className="absolute top-10 left-0 right-0 border-b border-dashed border-red-500/50 flex justify-end pr-2 text-[10px] font-mono text-red-400">
-                  CRITICAL THRESHOLD (25)
+                <div className="absolute left-0 right-0 z-10 border-b border-dashed border-red-500/50 pointer-events-none flex justify-end pr-2 text-[10px] font-mono text-red-400"
+                    style={{ bottom: `${criticalThreshold / chartScale * 100}%` }}>
+                  CRITICAL THRESHOLD ({criticalThreshold})
                 </div>
 
-                {densityHistory.map((val, idx) => {
-                  const heightPercent = Math.min(100, (val / maxCapacity) * 100);
-                  const isHigh = val >= 25;
+                {densityHistory.length === 0 && <p className="m-auto text-xs text-slate-400">Start traffic or simulate an entry to plot occupancy.</p>}
+                {densityHistory.map(event => {
+                  const val = event.occupancy;
+                  const heightPercent = val / chartScale * 100;
+                  const isHigh = val >= criticalThreshold;
                   return (
-                    <div key={idx} className="flex-1 flex flex-col items-center gap-1 group relative">
+                    <div key={event.id} title={`${event.direction} · ${new Date(event.at).toLocaleTimeString()} · ${val} inside`}
+                      className="flex-1 min-w-0 flex flex-col justify-end items-center group relative">
                       <motion.div
                         layout
                         initial={{ height: 0 }}
@@ -447,12 +482,12 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
                         className={`w-full rounded-t transition-all ${
                           isHigh 
                             ? "bg-gradient-to-t from-red-600 to-red-400" 
-                            : val >= 20 
+                            : val >= warningThreshold
                             ? "bg-gradient-to-t from-amber-600 to-amber-400" 
                             : "bg-gradient-to-t from-emerald-600 to-teal-400"
                         }`}
                       />
-                      <span className="text-[9px] font-mono text-slate-400 opacity-60 group-hover:opacity-100">
+                      <span className="absolute top-full text-[9px] font-mono text-slate-400 opacity-60 group-hover:opacity-100">
                         {val}
                       </span>
                     </div>
@@ -476,8 +511,8 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
                 <p className="text-xl font-bold text-cyan-400 mt-1">-{totalExits}</p>
               </div>
               <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
-                <span className="text-slate-400 text-[10px] uppercase">Flask Latency</span>
-                <p className="text-xl font-bold text-purple-400 mt-1">14 ms</p>
+                <span className="text-slate-400 text-[10px] uppercase">Last Event</span>
+                <p className="text-xl font-bold text-purple-400 mt-1">{lastEvent ? new Date(lastEvent.at).toLocaleTimeString() : "—"}</p>
               </div>
             </div>
           </div>
@@ -488,7 +523,7 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
           <div className="p-6 rounded-2xl bg-[#0e121c] border border-white/10 space-y-6">
             <div className="space-y-1">
               <h4 className="font-syne font-bold text-white text-base">HARDWARE-TO-CLOUD DATAFLOW PIPELINE</h4>
-              <p className="text-xs font-space text-slate-400">Tested and validated end-to-end architecture from Prakhar&apos;s GitHub repository</p>
+              <p className="text-xs font-space text-slate-400">Architecture of the original hardware project. This simulator runs entirely in the browser.</p>
             </div>
 
             {/* Step-by-Step Flow Nodes */}
@@ -529,9 +564,9 @@ export function CrowdMonitorVisualizer({ isEmbedded = false }: CrowdVisualizerPr
         <div className="pt-2 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-slate-400 border-t border-white/10">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>Firmware: crowd_counter.ino</span>
+            <span>Project firmware: crowd_counter.ino</span>
             <span>•</span>
-            <span>Backend: app.py (Flask)</span>
+            <span>Project backend: app.py (Flask)</span>
           </div>
 
           <a
