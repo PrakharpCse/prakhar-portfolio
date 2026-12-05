@@ -68,7 +68,7 @@ export function AvatarHero() {
       {/* Centerpiece: Kinetic Text & Real Developer Portrait Cutout */}
       <div className="relative z-10 max-w-7xl mx-auto w-full flex-1 flex flex-col items-center justify-center my-8">
         <div className="relative w-full text-center flex flex-col items-center justify-center">
-          {/* Background Giant Kinetic Display Typography */}
+          {/* Kinetic Display Typography */}
           <div className="select-none font-syne font-extrabold text-5xl sm:text-7xl lg:text-9xl tracking-tighter uppercase leading-none opacity-95 space-y-1 sm:space-y-2">
             <div className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400">
               <ScrambleText text="WELCOME" />
@@ -78,7 +78,7 @@ export function AvatarHero() {
             </div>
           </div>
 
-          {/* Real Photo Portrait Cutout Standing On Top Of Text */}
+          {/* Animated Portrait Cutout */}
           <motion.div
             animate={{
               y: isTapped ? [0, -25, 0] : [0, -12, 0],
@@ -95,23 +95,23 @@ export function AvatarHero() {
             }}
             onClick={handleAvatarTap}
             onMouseEnter={() => sfx.playHover()}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[52%] cursor-pointer group z-20"
+            className="relative mt-8 cursor-pointer group"
           >
             <div className="relative w-52 h-52 sm:w-68 sm:h-68 lg:w-80 lg:h-80 flex items-center justify-center">
               {/* Drop Glow behind Cutout */}
-              <div className="absolute inset-4 rounded-full bg-[#e65c24]/20 blur-3xl group-hover:bg-[#e65c24]/35 transition-all duration-500 pointer-events-none" />
+              <div className="absolute inset-4 rounded-full bg-[#e65c24]/10 blur-3xl group-hover:bg-[#e65c24]/15 transition-all duration-500 pointer-events-none" />
               
               {/* Developer Portrait */}
               <img
-                src="/prakhar-portrait.webp"
+                src="/prakhar-hero-cutout.webp"
                 alt="Prakhar Piyush Developer Portrait"
-                className="w-full h-full rounded-full object-cover object-center filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)] group-hover:drop-shadow-[0_20px_40px_rgba(230,92,36,0.5)] transition-all duration-300"
+                className="w-full h-full relative object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_92%,transparent)]"
               />
             </div>
           </motion.div>
 
           {/* Clean Badge Below Portrait */}
-          <div className="mt-32 sm:mt-40 z-20">
+          <div className="mt-2 z-20">
             <button
               onClick={handleAvatarTap}
               onMouseEnter={() => sfx.playHover()}
