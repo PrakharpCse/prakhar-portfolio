@@ -150,8 +150,8 @@ export function Hero() {
                   <div className="absolute inset-0 bg-grid-mesh opacity-25 pointer-events-none" />
                   <div className="absolute inset-8 rounded-full bg-[#e65c24]/20 blur-2xl pointer-events-none group-hover:bg-[#e65c24]/30 transition-all duration-500" />
                   <img
-                    src="/avatar_cutout.png"
-                    alt="Prakhar Piyush Developer Cutout Glimpse"
+                    src="/prakhar-portrait.webp"
+                    alt="Prakhar Piyush Developer Portrait"
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 relative z-10 filter drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d0e]/90 via-transparent to-transparent opacity-80 z-10" />

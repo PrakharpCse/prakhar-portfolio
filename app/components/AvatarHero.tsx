@@ -101,11 +101,11 @@ export function AvatarHero() {
               {/* Drop Glow behind Cutout */}
               <div className="absolute inset-4 rounded-full bg-[#e65c24]/20 blur-3xl group-hover:bg-[#e65c24]/35 transition-all duration-500 pointer-events-none" />
               
-              {/* Real Photo Cutout */}
+              {/* Developer Portrait */}
               <img
-                src="/avatar_cutout.png"
+                src="/prakhar-portrait.webp"
                 alt="Prakhar Piyush Developer Portrait"
-                className="w-full h-full object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)] group-hover:drop-shadow-[0_20px_40px_rgba(230,92,36,0.5)] transition-all duration-300"
+                className="w-full h-full rounded-full object-cover object-center filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)] group-hover:drop-shadow-[0_20px_40px_rgba(230,92,36,0.5)] transition-all duration-300"
               />
             </div>
           </motion.div>
